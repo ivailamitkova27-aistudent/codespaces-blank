@@ -1,0 +1,14 @@
+package com.fashionshop.repository;
+
+import com.fashionshop.model.Product;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+
+public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
+    boolean existsBySkuIgnoreCase(String sku);
+
+    @Query("select distinct p.material from Product p where p.material is not null and p.active = true order by p.material")
+    List<String> findDistinctMaterials();
+}

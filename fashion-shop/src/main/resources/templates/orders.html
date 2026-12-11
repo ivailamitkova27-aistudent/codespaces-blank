@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Моите поръчки')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>История на поръчките</h1>
+    <div class="card" th:if="${#lists.isEmpty(orders)}">Все още нямате поръчки. <a th:href="@{/products}">Към каталога</a></div>
+    <table th:if="${!#lists.isEmpty(orders)}">
+        <thead><tr><th>№</th><th>Дата</th><th>Артикули</th><th class="num">Сума</th><th>Статус</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="'#' + ${o.id}"></td>
+            <td th:text="${o.createdAtFormatted}"></td>
+            <td th:text="${#lists.size(o.items)} + ' бр. редове'"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(o.total, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+            <td><span class="status" th:classappend="${o.status.name()}" th:text="${o.status.label}"></span></td>
+            <td><a class="btn small secondary" th:href="@{/orders/{id}(id=${o.id})}">Детайли</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

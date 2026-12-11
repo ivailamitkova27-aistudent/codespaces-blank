@@ -1,0 +1,18 @@
+digraph U { graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ proc [label="{«interface»\nPaymentProcessor|+ method(): PaymentMethod\l+ process(request): PaymentResult\l}", fillcolor="#e5ddf8"];
+ gw [label="{«interface»\nPaymentGateway (Target)|+ charge(card, amount):\l   GatewayResponse\l}", fillcolor="#e5ddf8"];
+ card [label="{CardPayment-\nProcessor|- gateway\l|+ process()\l}"];
+ cod [label="{CashOnDelivery-\nProcessor||+ process()\l}"];
+ ad [label="{CardGateway-\nAdapter (Adapter)|- external\l|+ charge()\l}", fillcolor="#fff1d6"];
+ fac [label="{PaymentProcessorFactory|+ create(method)\l}", fillcolor="#fff1d6"];
+ ext [label="{ExternalCardGateway\n(Adaptee)|+ authorize(no, exp, cvv,\l   cents): int\l}", fillcolor="#f6dcd9"];
+ card -> proc [arrowhead=empty, style=dashed]; cod -> proc [arrowhead=empty, style=dashed];
+ ad -> gw [arrowhead=empty, style=dashed];
+ card -> gw [label="uses", arrowhead=vee, constraint=false];
+ fac -> cod [style=invis];
+ fac -> proc [label="creates", arrowhead=vee, style=dashed, constraint=false];
+ ext -> ad [dir=back, arrowtail=vee, label="delegates"];
+}

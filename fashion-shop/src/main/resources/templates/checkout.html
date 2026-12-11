@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Завършване на поръчка')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Завършване на поръчка</h1>
+    <div class="two-col">
+        <div>
+            <!-- Преглед на отстъпка и опаковка -->
+            <form class="card" th:action="@{/checkout}" method="get" style="margin-bottom:20px">
+                <strong>Промо код и опаковка</strong>
+                <label for="discountCodeGet">Промо код (напр. SUMMER10, MINUS20, BIG15)</label>
+                <input id="discountCodeGet" type="text" name="discountCode" th:value="${discountCode}">
+                <label class="checkbox"><input type="checkbox" name="giftWrap" value="true" th:checked="${giftWrap}"> Подаръчна опаковка (+3.00 лв.)</label>
+                <button class="btn secondary" type="submit">Преизчисли</button>
+                <div class="alert err" th:if="${preview.discountError != null}" th:text="${preview.discountError}" style="margin-top:12px"></div>
+                <div class="alert ok" th:if="${preview.discountInfo != null}" th:text="'Приложена отстъпка: ' + ${preview.discountInfo}" style="margin-top:12px"></div>
+            </form>
+
+            <!-- Основна форма -->
+            <form class="card" th:action="@{/checkout}" method="post">
+                <input type="hidden" name="discountCode" th:value="${discountCode}">
+                <input type="hidden" name="giftWrap" th:value="${giftWrap}">
+
+                <strong>Адрес за доставка</strong>
+                <div th:if="${#lists.isEmpty(addresses)}" class="alert err" style="margin-top:10px">
+                    Нямате запазен адрес. <a th:href="@{/profile}">Добавете адрес в профила си</a>.
+                </div>
+                <label class="checkbox" th:each="a : ${addresses}">
+                    <input type="radio" name="addressId" th:value="${a.id}" th:checked="${a.defaultAddress}" required>
+                    <span th:text="${a.fullText}"></span>
+                </label>
+
+                <strong style="display:block;margin-top:18px">Метод на плащане</strong>
+                <label class="checkbox" th:each="m, st : ${methods}">
+                    <input type="radio" name="paymentMethod" th:value="${m}" th:checked="${st.first}" required>
+                    <span th:text="${m.label}"></span>
+                </label>
+
+                <div style="border-top:1px dashed var(--line);margin-top:12px;padding-top:6px">
+                    <span class="muted" style="font-size:.85rem">Само при плащане с карта (симулация; карта, завършваща на 0000, се отказва):</span>
+                    <label for="cardNumber">Номер на карта</label>
+                    <input id="cardNumber" type="text" name="cardNumber" placeholder="4111 1111 1111 1111" autocomplete="off">
+                    <div style="display:flex;gap:10px">
+                        <div style="flex:1"><label for="expiry">Валидна до (ММ/ГГ)</label>
+                            <input id="expiry" type="text" name="expiry" placeholder="12/30" autocomplete="off"></div>
+                        <div style="flex:1"><label for="cvv">CVV</label>
+                            <input id="cvv" type="password" name="cvv" placeholder="123" autocomplete="off"></div>
+                    </div>
+                </div>
+                <button class="btn block" type="submit" th:disabled="${#lists.isEmpty(addresses)}">Потвърди поръчката</button>
+            </form>
+        </div>
+
+        <!-- Обобщение -->
+        <div class="card">
+            <strong>Вашата поръчка</strong>
+            <table style="margin-top:12px">
+                <tbody>
+                <tr th:each="i : ${cart.items}">
+                    <td th:text="${i.product.name} + ' (' + ${i.inventory.sizeLabel} + ', ' + ${i.inventory.colorName} + ') × ' + ${i.quantity}"></td>
+                    <td class="num" th:text="${#numbers.formatDecimal(i.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+                </tr>
+                </tbody>
+            </table>
+            <div style="margin-top:14px">
+                <div class="summary-row"><span>Междинна сума</span><span th:text="${#numbers.formatDecimal(preview.subtotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+                <div class="summary-row" th:if="${preview.discount.signum() > 0}"><span>Отстъпка</span><span th:text="'−' + ${#numbers.formatDecimal(preview.discount, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+                <div class="summary-row"><span>Доставка</span>
+                    <span th:text="${preview.shipping.signum() == 0} ? 'Безплатна' : (${#numbers.formatDecimal(preview.shipping, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.')"></span></div>
+                <div class="summary-row" th:if="${preview.giftWrap.signum() > 0}"><span>Подаръчна опаковка</span><span th:text="${#numbers.formatDecimal(preview.giftWrap, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+                <div class="summary-row total"><span>Общо за плащане</span><span th:text="${#numbers.formatDecimal(preview.total, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+                <p class="muted" style="font-size:.82rem">Безплатна доставка при поръчка над 100 лв. (след отстъпка).</p>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${product.name})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <p><a th:href="@{/products}">&larr; Обратно към каталога</a></p>
+    <div class="two-col">
+        <div class="detail-img"><img th:src="@{${product.primaryImageUrl}}" th:alt="${product.name}"></div>
+        <div class="card">
+            <span class="muted" th:text="${product.brand}"></span>
+            <h1 th:text="${product.name}">Продукт</h1>
+            <p><span class="tag" th:text="${product.gender.label}"></span>
+               <span class="tag" th:text="${product.category.fullName}"></span>
+               <span class="tag" th:if="${product.season != null}" th:text="${product.season}"></span></p>
+            <p class="price" style="font-size:1.6rem" th:text="${#numbers.formatDecimal(product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></p>
+            <p th:text="${product.description}"></p>
+            <p class="muted">Артикул: <span th:text="${product.sku}"></span>
+               <th:block th:if="${product.material != null}"> &middot; Материал: <span th:text="${product.material}"></span></th:block></p>
+
+            <h2>Размер и цвят</h2>
+            <table>
+                <thead><tr><th>Размер</th><th>Цвят</th><th>Наличност</th></tr></thead>
+                <tbody>
+                <tr th:each="v : ${variants}">
+                    <td th:text="${v.sizeLabel}"></td>
+                    <td th:text="${v.colorName}"></td>
+                    <td>
+                        <span class="tag in" th:if="${v.quantity > 5}">В наличност</span>
+                        <span class="tag" th:if="${v.quantity > 0 and v.quantity <= 5}" th:text="'Остават ' + ${v.quantity} + ' бр.'"></span>
+                        <span class="tag out" th:if="${v.quantity == 0}">Изчерпан</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <form th:action="@{/cart/add}" method="post" th:if="${product.active and product.inStock}" style="margin-top:18px">
+                <input type="hidden" name="productId" th:value="${product.id}">
+                <label for="inventoryId">Изберете размер / цвят</label>
+                <select id="inventoryId" name="inventoryId" required>
+                    <option value="">-- изберете --</option>
+                    <th:block th:each="v : ${variants}">
+                        <option th:if="${v.quantity > 0}" th:value="${v.id}" th:text="${v.sizeLabel} + ' / ' + ${v.colorName} + ' (' + ${v.quantity} + ' бр.)'"></option>
+                    </th:block>
+                </select>
+                <label for="quantity">Количество</label>
+                <input id="quantity" type="number" name="quantity" value="1" min="1">
+                <button class="btn block" type="submit">Добави в количката</button>
+            </form>
+            <div class="alert err" th:if="${!product.inStock}" style="margin-top:16px">Продуктът е изчерпан.</div>
+            <div class="alert err" th:if="${!product.active}" style="margin-top:16px">Продуктът не се предлага в момента.</div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

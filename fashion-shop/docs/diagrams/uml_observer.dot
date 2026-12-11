@@ -1,0 +1,13 @@
+digraph U { graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ lst [label="{«interface»\nOrderStatusListener|+ onStatusChanged(event)\l}", fillcolor="#e5ddf8"];
+ notif [label="{NotificationService|+ onStatusChanged(event)\l  записва Notification в БД\l}", fillcolor="#dcefe3"];
+ mail [label="{EmailSimulationListener|+ onStatusChanged(event)\l  запис в лога\l}", fillcolor="#dcefe3"];
+ pub [label="{OrderEventPublisher (Subject)|- listeners: List\l|+ register(l) / unregister(l)\l+ publish(event)\l}", fillcolor="#fff1d6"];
+ osv [label="{OrderService|+ changeStatus(id, target)\l+ cancel(id, customerId)\l}", fillcolor="#dcefe3"];
+ notif -> lst [arrowhead=empty, style=dashed]; mail -> lst [arrowhead=empty, style=dashed];
+ pub -> notif [style=invis]; pub -> lst [label="notifies", arrowhead=odiamond, constraint=false];
+ osv -> pub [label="publish(event)", arrowhead=vee, style=dashed];
+}

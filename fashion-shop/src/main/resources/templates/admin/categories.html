@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Админ - Категории')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Категории и подкатегории</h1>
+    <div class="two-col">
+        <table>
+            <thead><tr><th>Категория</th><th>Подкатегории</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${roots}">
+                <td><strong th:text="${r.name}"></strong></td>
+                <td><span class="tag" th:each="c : ${r.children}" th:text="${c.name}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+        <form class="card" th:action="@{/admin/categories}" method="post">
+            <strong>Нова категория</strong>
+            <label for="name">Име</label>
+            <input id="name" type="text" name="name" required>
+            <label for="parentId">Родителска категория (по избор)</label>
+            <select id="parentId" name="parentId">
+                <option value="">-- главна категория --</option>
+                <option th:each="r : ${roots}" th:value="${r.id}" th:text="${r.name}"></option>
+            </select>
+            <button class="btn block" type="submit">Добави</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

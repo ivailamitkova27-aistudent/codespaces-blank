@@ -1,0 +1,13 @@
+digraph U { graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ comp [label="{«interface»\nPriceComponent|+ price(): BigDecimal\l+ description(): String\l}", fillcolor="#e5ddf8"];
+ base [label="{BasePrice|- amount\l|+ price()\l}"];
+ dec [label="{«abstract»\nPriceDecorator|# wrapped: PriceComponent\l}"];
+ ship [label="{ShippingFeeDecorator|FREE_SHIPPING_FROM = 100.00\lSHIPPING_FEE = 5.99\l|+ price()\l}"];
+ gift [label="{GiftWrapDecorator|GIFT_WRAP_FEE = 3.00\l|+ price()\l}"];
+ base -> comp [arrowhead=empty, style=dashed]; dec -> comp [arrowhead=empty, style=dashed];
+ ship -> dec [arrowhead=empty]; gift -> dec [arrowhead=empty];
+ dec -> comp [label="wraps", arrowhead=odiamond, constraint=false];
+}

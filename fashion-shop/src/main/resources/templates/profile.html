@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Профил')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Моят профил</h1>
+    <div class="two-col">
+        <form class="card" th:action="@{/profile}" th:object="${profileForm}" method="post">
+            <strong>Лични данни</strong>
+            <p class="muted" th:text="'Имейл: ' + ${currentUser.email}"></p>
+            <label for="firstName">Име</label>
+            <input id="firstName" type="text" th:field="*{firstName}">
+            <div class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+            <label for="lastName">Фамилия</label>
+            <input id="lastName" type="text" th:field="*{lastName}">
+            <div class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+            <label for="phone">Телефон</label>
+            <input id="phone" type="text" th:field="*{phone}">
+            <label for="newPassword">Нова парола (празно = без промяна)</label>
+            <input id="newPassword" type="password" th:field="*{newPassword}" autocomplete="new-password">
+            <button class="btn block" type="submit">Запази</button>
+        </form>
+
+        <div>
+            <div class="card">
+                <strong>Адреси за доставка</strong>
+                <p class="muted" th:if="${#lists.isEmpty(addresses)}">Нямате добавени адреси.</p>
+                <table th:if="${!#lists.isEmpty(addresses)}" style="margin-top:10px">
+                    <tbody>
+                    <tr th:each="a : ${addresses}">
+                        <td>
+                            <span th:text="${a.fullText}"></span>
+                            <span class="tag in" th:if="${a.defaultAddress}">Основен</span>
+                        </td>
+                        <td style="white-space:nowrap">
+                            <form class="inline" th:action="@{/profile/addresses/{id}/default(id=${a.id})}" method="post" th:if="${!a.defaultAddress}">
+                                <button class="btn small secondary" type="submit">Основен</button>
+                            </form>
+                            <form class="inline" th:action="@{/profile/addresses/{id}/delete(id=${a.id})}" method="post">
+                                <button class="btn small danger" type="submit">Изтрий</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form class="card" th:action="@{/profile/addresses}" th:object="${addressForm}" method="post" style="margin-top:20px">
+                <strong>Нов адрес</strong>
+                <label for="street">Улица и номер</label>
+                <input id="street" type="text" th:field="*{street}">
+                <div class="field-error" th:if="${#fields.hasErrors('street')}" th:errors="*{street}"></div>
+                <div style="display:flex;gap:10px">
+                    <div style="flex:2"><label for="city">Град</label><input id="city" type="text" th:field="*{city}">
+                        <div class="field-error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></div></div>
+                    <div style="flex:1"><label for="postalCode">Пощ. код</label><input id="postalCode" type="text" th:field="*{postalCode}">
+                        <div class="field-error" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></div></div>
+                </div>
+                <label for="country">Държава</label>
+                <input id="country" type="text" th:field="*{country}">
+                <label class="checkbox"><input type="checkbox" th:field="*{defaultAddress}"> Направи основен адрес</label>
+                <button class="btn block" type="submit">Добави адрес</button>
+            </form>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

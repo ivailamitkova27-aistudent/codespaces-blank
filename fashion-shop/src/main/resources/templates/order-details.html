@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Поръчка')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <p><a th:href="@{/orders}">&larr; Към всички поръчки</a></p>
+    <h1>Поръчка <span th:text="'#' + ${order.id}"></span>
+        <span class="status" th:classappend="${order.status.name()}" th:text="${order.status.label}" style="font-size:.9rem;vertical-align:middle"></span></h1>
+    <p class="muted" th:text="'Създадена на ' + ${order.createdAtFormatted}"></p>
+
+    <table>
+        <thead><tr><th>Продукт</th><th>Размер / цвят</th><th class="num">Ед. цена</th><th class="num">Бр.</th><th class="num">Сума</th></tr></thead>
+        <tbody>
+        <tr th:each="i : ${order.items}">
+            <td th:text="${i.product.name}"></td>
+            <td th:text="${i.sizeLabel} + ' / ' + ${i.colorName}"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(i.unitPrice, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+            <td class="num" th:text="${i.quantity}"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(i.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="two-col" style="margin-top:24px">
+        <div class="card">
+            <h2 style="margin-top:0">Доставка и плащане</h2>
+            <p th:if="${order.shipment != null}"><strong>Адрес:</strong> <span th:text="${order.shipment.addressSnapshot}"></span></p>
+            <p th:if="${order.shipment != null}"><strong>Статус на доставката:</strong> <span th:text="${order.shipment.status.label}"></span>
+                <th:block th:if="${order.shipment.trackingNumber != null}"> &middot; Проследяване: <code th:text="${order.shipment.trackingNumber}"></code></th:block></p>
+            <p th:if="${order.payment != null}"><strong>Плащане:</strong> <span th:text="${order.payment.method.label}"></span> &mdash;
+                <span th:text="${order.payment.status.label}"></span>
+                <th:block th:if="${order.payment.cardLast4 != null}"> (карта **** <span th:text="${order.payment.cardLast4}"></span>)</th:block></p>
+            <p th:if="${order.payment != null and order.payment.transactionRef != null}" class="muted">Референция: <span th:text="${order.payment.transactionRef}"></span></p>
+            <form th:action="@{/orders/{id}/cancel(id=${order.id})}" method="post" th:if="${order.canBeCancelled()}"
+                  onsubmit="return confirm('Сигурни ли сте, че искате да анулирате поръчката?');">
+                <button class="btn danger" type="submit">Анулирай поръчката</button>
+            </form>
+            <p class="muted" th:if="${!order.canBeCancelled() and order.status.name() != 'CANCELLED'}">Поръчката не може да бъде анулирана в този статус.</p>
+        </div>
+        <div class="card">
+            <h2 style="margin-top:0">Обобщение</h2>
+            <div class="summary-row"><span>Междинна сума</span><span th:text="${#numbers.formatDecimal(order.subtotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+            <div class="summary-row" th:if="${order.discountAmount.signum() > 0}">
+                <span>Отстъпка <span th:if="${order.discount != null}" th:text="'(' + ${order.discount.code} + ')'"></span></span>
+                <span th:text="'−' + ${#numbers.formatDecimal(order.discountAmount, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+            <div class="summary-row"><span>Доставка</span><span th:text="${#numbers.formatDecimal(order.shippingFee, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+            <div class="summary-row" th:if="${order.giftWrapFee.signum() > 0}"><span>Подаръчна опаковка</span><span th:text="${#numbers.formatDecimal(order.giftWrapFee, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+            <div class="summary-row total"><span>Общо</span><span th:text="${#numbers.formatDecimal(order.total, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span></div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

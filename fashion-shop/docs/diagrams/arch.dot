@@ -1,0 +1,20 @@
+digraph ARCH {
+ graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.4, pad=0.15, bgcolor=white];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.1"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+ browser [label="Уеб браузър (HTML + CSS)", fillcolor="#e9e4dc"];
+ tpl  [label="VIEW – Thymeleaf шаблони\n(templates/, templates/admin/)", fillcolor="#dde9fb"];
+ ctrl [label="CONTROLLER – 7 контролера\nAuth · Product · Cart · Checkout\nOrder · Profile · Admin", fillcolor="#e5ddf8"];
+ cfg  [label="config\nAuthInterceptor · ErrorAdvice\nGlobalModelAttributes\nDataInitializer", fillcolor="#f0ece6"];
+ svc  [label="SERVICE – бизнес логика\nCustomer · Product · Inventory · Cart\nDiscount · Order · Notification", fillcolor="#dcefe3"];
+ dp   [label="designpatterns\nFacade · Builder · Factory · Adapter\nDecorator · Strategy · State · Observer", fillcolor="#fff1d6"];
+ repo [label="REPOSITORY – Spring Data JPA\n(12 хранилища)", fillcolor="#f6dcd9"];
+ model[label="MODEL – JPA същности (14) и enum-и", fillcolor="#ffffff"];
+ db   [label="H2 релационна база данни", shape=cylinder, fillcolor="#e9e4dc"];
+ browser -> ctrl [label=" HTTP заявка / HTML отговор", dir=both];
+ ctrl -> tpl [label=" модел + изглед"];
+ cfg -> ctrl [style=dashed, arrowhead=none];
+ ctrl -> svc; svc -> dp [dir=both]; svc -> repo; dp -> repo;
+ repo -> model [label=" ORM (Hibernate)"]; model -> db [label=" JDBC"];
+ {rank=same; ctrl; cfg;}
+}

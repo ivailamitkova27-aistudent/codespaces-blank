@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Количка')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Вашата количка</h1>
+    <div class="card" th:if="${cart.empty}">
+        Количката е празна. <a th:href="@{/products}">Разгледайте каталога</a>.
+    </div>
+    <div th:if="${!cart.empty}">
+        <table>
+            <thead>
+            <tr><th>Продукт</th><th>Размер / цвят</th><th class="num">Цена</th><th>Количество</th><th class="num">Сума</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${cart.items}">
+                <td><a th:href="@{/products/{id}(id=${i.product.id})}" th:text="${i.product.name}"></a></td>
+                <td th:text="${i.inventory.sizeLabel} + ' / ' + ${i.inventory.colorName}"></td>
+                <td class="num" th:text="${#numbers.formatDecimal(i.product.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+                <td>
+                    <form class="inline-form" th:action="@{/cart/update}" method="post">
+                        <input type="hidden" name="itemId" th:value="${i.id}">
+                        <input type="number" name="quantity" th:value="${i.quantity}" min="0">
+                        <button class="btn small secondary" type="submit">Обнови</button>
+                    </form>
+                    <div class="muted" style="font-size:.8rem" th:text="'Налични: ' + ${i.inventory.quantity}"></div>
+                </td>
+                <td class="num" th:text="${#numbers.formatDecimal(i.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+                <td>
+                    <form class="inline" th:action="@{/cart/remove}" method="post">
+                        <input type="hidden" name="itemId" th:value="${i.id}">
+                        <button class="btn small danger" type="submit">Премахни</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="card" style="max-width:360px;margin:20px 0 0 auto">
+            <div class="summary-row"><span>Междинна сума</span>
+                <strong th:text="${#numbers.formatDecimal(cart.subtotal, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></strong></div>
+            <p class="muted" style="font-size:.85rem">Отстъпки и доставка се изчисляват при плащане.</p>
+            <a class="btn block" th:href="@{/checkout}">Към плащане</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

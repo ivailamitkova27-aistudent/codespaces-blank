@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Грешка')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div class="card" style="max-width:560px;margin:0 auto">
+        <h1>Възникна проблем</h1>
+        <p th:text="${message}">Съобщение за грешка</p>
+        <a class="btn" th:href="@{/products}">Към каталога</a>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

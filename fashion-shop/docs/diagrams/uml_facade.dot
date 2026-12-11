@@ -1,0 +1,19 @@
+digraph U { graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ ctl [label="{CheckoutController|+ place(...): String\l}", fillcolor="#e5ddf8"];
+ fac [label="{CheckoutFacade (Facade)|+ checkout(customerId, request): Order\l+ preview(customerId, code, gift): Preview\l}", fillcolor="#fff1d6"];
+ c1 [label="1. CartService\nколичка, наличности", fillcolor="#dcefe3"];
+ c2 [label="2. DiscountService\n+ Strategy", fillcolor="#dcefe3"];
+ c3 [label="3. Decorator\nдоставка, опаковка", fillcolor="#dcefe3"];
+ c4 [label="4. OrderBuilder\n(Builder)", fillcolor="#dcefe3"];
+ c5 [label="5. PaymentProcessor-\nFactory + Adapter", fillcolor="#dcefe3"];
+ c6 [label="6. Inventory\nнамаляване, State", fillcolor="#dcefe3"];
+ c7 [label="7. Order, Payment,\nShipment (запис)", fillcolor="#dcefe3"];
+ c8 [label="8. OrderEvent-\nPublisher (Observer)", fillcolor="#dcefe3"];
+ ctl -> fac;
+ fac -> c1; fac -> c2; fac -> c3; fac -> c4; fac -> c5; fac -> c6; fac -> c7; fac -> c8;
+ {rank=same; c1; c2; c3;} {rank=same; c4; c5; c6;} {rank=same; c7; c8;}
+ c1 -> c4 [style=invis]; c2 -> c5 [style=invis]; c3 -> c6 [style=invis]; c4 -> c7 [style=invis]; c5 -> c8 [style=invis];
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | Fashion Shop'">Fashion Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site" th:fragment="header">
+    <div class="container">
+        <a class="logo" th:href="@{/products}">FASHION<span>SHOP</span></a>
+        <nav class="main">
+            <a th:href="@{/products}">Каталог</a>
+            <th:block th:if="${currentUser != null}">
+                <a th:href="@{/cart}">Количка<span class="badge" th:if="${cartCount > 0}" th:text="${cartCount}">0</span></a>
+                <a th:href="@{/orders}">Моите поръчки</a>
+                <a th:href="@{/notifications}">Известия<span class="badge" th:if="${unreadCount > 0}" th:text="${unreadCount}">0</span></a>
+                <a th:href="@{/profile}" th:text="${currentUser.firstName}">Профил</a>
+                <th:block th:if="${currentUser.admin}">
+                    <a th:href="@{/admin/products}">Админ: Продукти</a>
+                    <a th:href="@{/admin/orders}">Поръчки</a>
+                    <a th:href="@{/admin/discounts}">Отстъпки</a>
+                    <a th:href="@{/admin/categories}">Категории</a>
+                </th:block>
+                <form th:action="@{/logout}" method="post"><button class="linklike" type="submit">Изход</button></form>
+            </th:block>
+            <th:block th:if="${currentUser == null}">
+                <a th:href="@{/login}">Вход</a>
+                <a th:href="@{/register}">Регистрация</a>
+            </th:block>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="alerts">
+    <div class="alert ok" th:if="${msg != null}" th:text="${msg}"></div>
+    <div class="alert err" th:if="${error != null}" th:text="${error}"></div>
+</div>
+
+<footer class="site" th:fragment="footer">
+    <div class="container">Fashion Shop &mdash; учебен проект: уеб система за електронна търговия с дрехи и модни аксесоари</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Каталог')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Каталог</h1>
+    <div class="layout">
+        <!-- Филтри -->
+        <form class="card" th:action="@{/products}" method="get" th:object="${filter}">
+            <strong>Търсене и филтри</strong>
+
+            <label for="q">Търсене (име, марка, описание)</label>
+            <input id="q" type="text" name="q" th:value="*{q}">
+
+            <label for="categoryId">Категория</label>
+            <select id="categoryId" name="categoryId">
+                <option value="">Всички категории</option>
+                <th:block th:each="r : ${rootCategories}">
+                    <option th:value="${r.id}" th:text="${r.name} + ' (всички)'" th:selected="${filter.categoryId != null and filter.categoryId == r.id}"></option>
+                    <option th:each="c : ${r.children}" th:value="${c.id}" th:text="'— ' + ${c.name}"
+                            th:selected="${filter.categoryId != null and filter.categoryId == c.id}"></option>
+                </th:block>
+            </select>
+
+            <label for="gender">За кого</label>
+            <select id="gender" name="gender">
+                <option value="">Всички</option>
+                <option th:each="g : ${genders}" th:value="${g}" th:text="${g.label}" th:selected="${filter.gender == g}"></option>
+            </select>
+
+            <label for="size">Размер (само налични)</label>
+            <select id="size" name="size">
+                <option value="">Всички</option>
+                <option th:each="s : ${sizes}" th:value="${s}" th:text="${s}" th:selected="${filter.size == s}"></option>
+            </select>
+
+            <label for="color">Цвят (само налични)</label>
+            <select id="color" name="color">
+                <option value="">Всички</option>
+                <option th:each="c : ${colors}" th:value="${c}" th:text="${c}" th:selected="${filter.color == c}"></option>
+            </select>
+
+            <label for="material">Материал</label>
+            <select id="material" name="material">
+                <option value="">Всички</option>
+                <option th:each="m : ${materials}" th:value="${m}" th:text="${m}" th:selected="${filter.material == m}"></option>
+            </select>
+
+            <label>Цена (лв.)</label>
+            <div style="display:flex;gap:8px">
+                <input type="number" step="0.01" min="0" name="minPrice" placeholder="от" th:value="*{minPrice}">
+                <input type="number" step="0.01" min="0" name="maxPrice" placeholder="до" th:value="*{maxPrice}">
+            </div>
+
+            <label for="sort">Подреди по</label>
+            <select id="sort" name="sort">
+                <option value="name" th:selected="${filter.sort == 'name'}">Име</option>
+                <option value="price_asc" th:selected="${filter.sort == 'price_asc'}">Цена (възходящо)</option>
+                <option value="price_desc" th:selected="${filter.sort == 'price_desc'}">Цена (низходящо)</option>
+                <option value="newest" th:selected="${filter.sort == 'newest'}">Най-нови</option>
+            </select>
+
+            <button class="btn block" type="submit">Приложи</button>
+            <a class="btn secondary block" th:href="@{/products}">Изчисти</a>
+        </form>
+
+        <!-- Продукти -->
+        <section>
+            <p class="muted" th:text="'Намерени продукти: ' + ${#lists.size(products)}"></p>
+            <div class="card" th:if="${#lists.isEmpty(products)}">Няма продукти, отговарящи на критериите.</div>
+            <div class="grid">
+                <a class="product-card" th:each="p : ${products}" th:href="@{/products/{id}(id=${p.id})}" style="color:inherit;text-decoration:none">
+                    <div class="img"><img th:src="@{${p.primaryImageUrl}}" th:alt="${p.name}"></div>
+                    <div class="body">
+                        <span class="brand" th:text="${p.brand}"></span>
+                        <span class="name" th:text="${p.name}"></span>
+                        <span><span class="tag" th:text="${p.gender.label}"></span><span class="tag" th:text="${p.category.name}"></span></span>
+                        <span class="price" th:text="${#numbers.formatDecimal(p.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></span>
+                        <span class="tag out" th:if="${!p.inStock}">Изчерпан</span>
+                        <span class="tag in" th:if="${p.inStock}">В наличност</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

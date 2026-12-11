@@ -1,0 +1,16 @@
+digraph U { graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ iface [label="{«interface»\nDiscountStrategy|+ calculate(subtotal): BigDecimal\l+ describe(): String\l}", fillcolor="#e5ddf8"];
+ pct [label="{Percentage-\nDiscountStrategy|- percent\l|+ calculate()\l}"];
+ fix [label="{FixedAmount-\nDiscountStrategy|- amount\l|+ calculate()\l}"];
+ thr [label="{Threshold-\nDiscountStrategy|- minAmount\l- percent\l|+ calculate()\l}"];
+ fac [label="{DiscountStrategyFactory|+ create(type, value, min)\l}", fillcolor="#fff1d6"];
+ disc [label="{Discount «entity»|code, type\ldiscountValue\lminOrderAmount\l}", fillcolor="#f6dcd9"];
+ svc [label="{DiscountService|+ apply(code, subtotal)\l+ create(form)\l}", fillcolor="#dcefe3"];
+ pct -> iface [arrowhead=empty, style=dashed]; fix -> iface [arrowhead=empty, style=dashed]; thr -> iface [arrowhead=empty, style=dashed];
+ fac -> pct [style=invis];
+ fac -> iface [label="creates", arrowhead=vee, style=dashed, constraint=false];
+ svc -> fac [label="uses", arrowhead=vee]; svc -> disc [label="reads", arrowhead=vee];
+}

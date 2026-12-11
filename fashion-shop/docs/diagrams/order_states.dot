@@ -1,0 +1,21 @@
+digraph ST {
+ graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.9, ranksep=0.45, pad=0.15, bgcolor=white];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.2,0.1"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor="#222222"];
+ P [label="PENDING\nОчаква потвърждение", fillcolor="#fff1d6"];
+ C [label="CONFIRMED\nПотвърдена", fillcolor="#dde9fb"];
+ S [label="SHIPPED\nИзпратена", fillcolor="#e5ddf8"];
+ D [label="DELIVERED\nДоставена", fillcolor="#dcefe3"];
+ X [label="CANCELLED\nАнулирана", fillcolor="#f6dcd9"];
+ e1 [shape=doublecircle, label="", width=0.14, style=filled, fillcolor="#222222"];
+ e2 [shape=doublecircle, label="", width=0.14, style=filled, fillcolor="#222222"];
+ start -> P [label=" нова поръчка"];
+ P -> C [label=" потвърждение /\n успешно плащане с карта"];
+ C -> S [label=" изпращане"];
+ S -> D [label=" доставка"];
+ P -> X [label=" анулиране"];
+ C -> X [label=" анулиране"];
+ D -> e1; X -> e2;
+ {rank=same; C; X;}
+}

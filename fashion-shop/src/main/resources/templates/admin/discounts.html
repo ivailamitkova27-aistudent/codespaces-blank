@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Админ - Отстъпки')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Отстъпки и промо кодове</h1>
+    <div class="two-col">
+        <table>
+            <thead><tr><th>Код</th><th>Тип</th><th class="num">Стойност</th><th class="num">Мин. сума</th><th>Статус</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${discounts}">
+                <td><strong th:text="${d.code}"></strong><div class="muted" style="font-size:.8rem" th:text="${d.description}"></div></td>
+                <td th:text="${d.type.label}"></td>
+                <td class="num" th:text="${d.discountValue} + (${d.type.name() == 'FIXED'} ? ' лв.' : '%')"></td>
+                <td class="num" th:text="${d.minOrderAmount}"></td>
+                <td><span class="tag in" th:if="${d.active}">Активна</span><span class="tag out" th:if="${!d.active}">Неактивна</span></td>
+                <td>
+                    <form class="inline" th:action="@{/admin/discounts/{id}/toggle(id=${d.id})}" method="post">
+                        <button class="btn small secondary" type="submit" th:text="${d.active} ? 'Спри' : 'Активирай'"></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <form class="card" th:action="@{/admin/discounts}" th:object="${form}" method="post">
+            <strong>Нова отстъпка</strong>
+            <label for="code">Код</label>
+            <input id="code" type="text" th:field="*{code}">
+            <div class="field-error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+            <label for="description">Описание</label>
+            <input id="description" type="text" th:field="*{description}">
+            <label for="type">Тип</label>
+            <select id="type" th:field="*{type}">
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t.label}"></option>
+            </select>
+            <label for="discountValue">Стойност (% или лв. при фиксирана)</label>
+            <input id="discountValue" type="number" step="0.01" th:field="*{discountValue}">
+            <div class="field-error" th:if="${#fields.hasErrors('discountValue')}" th:errors="*{discountValue}"></div>
+            <label for="minOrderAmount">Минимална сума на поръчката (за прагова отстъпка)</label>
+            <input id="minOrderAmount" type="number" step="0.01" th:field="*{minOrderAmount}">
+            <button class="btn block" type="submit">Създай</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

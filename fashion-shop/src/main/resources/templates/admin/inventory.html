@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Админ - Наличности')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <p><a th:href="@{/admin/products}">&larr; Към продуктите</a></p>
+    <h1 th:text="'Наличности: ' + ${product.name}"></h1>
+    <div class="two-col">
+        <table>
+            <thead><tr><th>Размер</th><th>Цвят</th><th class="num">Количество</th><th></th></tr></thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(variants)}"><td colspan="4" class="muted">Няма добавени варианти.</td></tr>
+            <tr th:each="v : ${variants}">
+                <td th:text="${v.sizeLabel}"></td>
+                <td th:text="${v.colorName}"></td>
+                <td class="num" th:text="${v.quantity}"></td>
+                <td>
+                    <form class="inline" th:action="@{/admin/products/{id}/inventory/{inv}/delete(id=${product.id}, inv=${v.id})}" method="post">
+                        <button class="btn small danger" type="submit">Изтрий</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <form class="card" th:action="@{/admin/products/{id}/inventory(id=${product.id})}" method="post">
+            <strong>Добави вариант / промени количество</strong>
+            <p class="muted" style="font-size:.85rem">Ако вариантът (размер + цвят) съществува, количеството се презаписва.</p>
+            <label for="sizeLabel">Размер</label>
+            <input id="sizeLabel" type="text" name="sizeLabel" placeholder="S, M, L, 32, Един размер" required>
+            <label for="colorName">Цвят</label>
+            <input id="colorName" type="text" name="colorName" required>
+            <label for="quantity">Количество</label>
+            <input id="quantity" type="number" name="quantity" min="0" value="10" required>
+            <button class="btn block" type="submit">Запази</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Админ - Поръчки')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Всички поръчки</h1>
+    <div class="card" th:if="${#lists.isEmpty(orders)}">Няма поръчки.</div>
+    <table th:if="${!#lists.isEmpty(orders)}">
+        <thead><tr><th>№</th><th>Клиент</th><th>Дата</th><th class="num">Сума</th><th>Плащане</th><th>Статус</th><th>Промяна на статус</th></tr></thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="'#' + ${o.id}"></td>
+            <td th:text="${o.customer.fullName}"></td>
+            <td th:text="${o.createdAtFormatted}"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(o.total, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+            <td><span th:if="${o.payment != null}" th:text="${o.payment.method.label} + ' — ' + ${o.payment.status.label}"></span></td>
+            <td><span class="status" th:classappend="${o.status.name()}" th:text="${o.status.label}"></span></td>
+            <td>
+                <form class="inline-form" th:action="@{/admin/orders/{id}/status(id=${o.id})}" method="post">
+                    <select name="status" style="width:auto">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == o.status}"></option>
+                    </select>
+                    <button class="btn small" type="submit">Запази</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="muted" style="margin-top:14px">Допустими преходи: Очаква потвърждение → Потвърдена → Изпратена → Доставена; анулиране е възможно само преди изпращане.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

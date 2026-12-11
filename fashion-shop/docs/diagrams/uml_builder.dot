@@ -1,0 +1,10 @@
+digraph U { graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ ord [label="{Order «entity»|items: List\<OrderItem\>\lsubtotal, discountAmount\lshippingFee, giftWrapFee\ltotal\l}", fillcolor="#f6dcd9"];
+ bld [label="{OrderBuilder (Builder)|- customer, discount\l- lines: List\l- shippingFee, giftWrapFee\l|+ customer(c): OrderBuilder\l+ addLine(inventory, qty)\l+ discount(d, amount)\l+ shippingFee(f)\l+ giftWrapFee(f)\l+ build(): Order\l}", fillcolor="#fff1d6"];
+ item [label="{OrderItem «entity»|sizeLabel, colorName\lquantity, unitPrice\l}", fillcolor="#f6dcd9"];
+ bld -> ord [label="builds", arrowhead=vee, style=dashed];
+ bld -> item [label="creates", arrowhead=vee, style=dashed];
+}

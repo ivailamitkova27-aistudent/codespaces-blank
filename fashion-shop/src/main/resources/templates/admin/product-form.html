@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Админ - Продукт')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1 th:text="${form.id == null} ? 'Нов продукт' : 'Редакция на продукт'"></h1>
+    <form class="card" th:action="@{/admin/products/save}" th:object="${form}" method="post" style="max-width:760px">
+        <input type="hidden" th:field="*{id}">
+        <div class="two-col" style="gap:16px">
+            <div>
+                <label for="sku">Артикулен номер (SKU)</label>
+                <input id="sku" type="text" th:field="*{sku}">
+                <div class="field-error" th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></div>
+            </div>
+            <div>
+                <label for="name">Наименование</label>
+                <input id="name" type="text" th:field="*{name}">
+                <div class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+        </div>
+        <label for="description">Описание</label>
+        <textarea id="description" th:field="*{description}"></textarea>
+        <div class="two-col" style="gap:16px">
+            <div>
+                <label for="price">Цена (лв.)</label>
+                <input id="price" type="number" step="0.01" min="0.01" th:field="*{price}">
+                <div class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+            </div>
+            <div>
+                <label for="categoryId">Категория</label>
+                <select id="categoryId" th:field="*{categoryId}">
+                    <option value="">-- изберете --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.fullName}"></option>
+                </select>
+                <div class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></div>
+            </div>
+            <div>
+                <label for="gender">За кого</label>
+                <select id="gender" th:field="*{gender}">
+                    <option th:each="g : ${genders}" th:value="${g}" th:text="${g.label}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="brand">Марка</label>
+                <input id="brand" type="text" th:field="*{brand}">
+            </div>
+            <div>
+                <label for="material">Материал</label>
+                <input id="material" type="text" th:field="*{material}">
+            </div>
+            <div>
+                <label for="season">Сезон</label>
+                <input id="season" type="text" th:field="*{season}">
+            </div>
+        </div>
+        <label for="imageUrl">Изображение (URL или /img/items/shirt.svg)</label>
+        <input id="imageUrl" type="text" th:field="*{imageUrl}">
+        <label class="checkbox"><input type="checkbox" th:field="*{active}"> Активен (показва се в каталога)</label>
+        <button class="btn" type="submit">Запази</button>
+        <a class="btn secondary" th:href="@{/admin/products}">Отказ</a>
+    </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

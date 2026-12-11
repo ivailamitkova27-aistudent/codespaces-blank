@@ -1,0 +1,60 @@
+digraph ER {
+graph [fontname="DejaVu Sans", pad=0.15, bgcolor=white, rankdir=TB, nodesep=0.22, ranksep=0.4, splines=true];
+node [shape=plain, fontname="DejaVu Sans", fontsize=9];
+edge [fontname="DejaVu Sans", fontsize=9, dir=both, arrowtail=tee, arrowhead=crow, color="#444444", labeldistance=1.1];
+Customer [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>CUSTOMER</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1">first_name, last_name</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">email (UNIQUE)</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">password_hash</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">phone, role</TD></TR></TABLE>>];
+Address [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>ADDRESS</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> customer_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">street, city</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">postal_code, country</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">is_default</TD></TR></TABLE>>];
+Notification [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#b08d57"><FONT COLOR="white"><B>NOTIFICATION</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> customer_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">message, created_at</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">is_read</TD></TR></TABLE>>];
+Cart [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>CART</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> customer_id (UQ)</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">created_at</TD></TR></TABLE>>];
+CartItem [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>CARTITEM</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> cart_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2"><B>FK</B> inventory_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">quantity</TD></TR></TABLE>>];
+Orders [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>ORDERS</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> customer_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2"><B>FK</B> discount_id (null)</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">status, created_at</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">subtotal, total</TD></TR><TR><TD ALIGN="LEFT" PORT="p5">discount_amount</TD></TR><TR><TD ALIGN="LEFT" PORT="p6">shipping_fee</TD></TR><TR><TD ALIGN="LEFT" PORT="p7">gift_wrap_fee</TD></TR></TABLE>>];
+Discount [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>DISCOUNT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1">code (UNIQUE)</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">discount_type</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">discount_value</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">min_order_amount</TD></TR><TR><TD ALIGN="LEFT" PORT="p5">active, valid_until</TD></TR></TABLE>>];
+OrderItem [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>ORDERITEM</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> order_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2"><B>FK</B> product_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p3"><B>FK</B> inventory_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">size_label, color_name</TD></TR><TR><TD ALIGN="LEFT" PORT="p5">quantity</TD></TR><TR><TD ALIGN="LEFT" PORT="p6">unit_price</TD></TR></TABLE>>];
+Payment [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>PAYMENT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> order_id (UQ)</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">method, status</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">amount</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">transaction_ref</TD></TR><TR><TD ALIGN="LEFT" PORT="p5">card_last4, paid_at</TD></TR></TABLE>>];
+Shipment [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>SHIPMENT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> order_id (UQ)</TD></TR><TR><TD ALIGN="LEFT" PORT="p2"><B>FK</B> address_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">address_snapshot</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">status</TD></TR><TR><TD ALIGN="LEFT" PORT="p5">tracking_number</TD></TR><TR><TD ALIGN="LEFT" PORT="p6">shipped_at, delivered_at</TD></TR></TABLE>>];
+Inventory [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#b08d57"><FONT COLOR="white"><B>INVENTORY</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> product_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">size_label</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">color_name</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">quantity</TD></TR><TR><TD ALIGN="LEFT" PORT="p5"><I>UQ(product,size,color)</I></TD></TR></TABLE>>];
+Product [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>PRODUCT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> category_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">sku (UNIQUE)</TD></TR><TR><TD ALIGN="LEFT" PORT="p3">name, description</TD></TR><TR><TD ALIGN="LEFT" PORT="p4">price, brand</TD></TR><TR><TD ALIGN="LEFT" PORT="p5">material, season</TD></TR><TR><TD ALIGN="LEFT" PORT="p6">gender, active</TD></TR></TABLE>>];
+ProductImage [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>PRODUCTIMAGE</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> product_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">url, is_primary</TD></TR></TABLE>>];
+Category [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#f4f1ea"><TR><TD BGCOLOR="#1f3a34"><FONT COLOR="white"><B>CATEGORY</B></FONT></TD></TR><TR><TD ALIGN="LEFT" PORT="p0"><B>PK</B> id</TD></TR><TR><TD ALIGN="LEFT" PORT="p1"><B>FK</B> parent_id (self)</TD></TR><TR><TD ALIGN="LEFT" PORT="p2">name</TD></TR></TABLE>>];
+Customer -> Address [taillabel="1", headlabel="N", constraint=false];
+Customer -> Cart [taillabel="1", headlabel="1", arrowhead=tee, constraint=false];
+Customer -> Orders [taillabel="1", headlabel="N", constraint=false];
+Customer -> Notification [taillabel="1", headlabel="N", constraint=false];
+Cart -> CartItem [taillabel="1", headlabel="N", constraint=false];
+Inventory -> CartItem [taillabel="1", headlabel="N", constraint=false];
+Orders -> OrderItem [taillabel="1", headlabel="N", constraint=false];
+Orders -> Payment [taillabel="1", headlabel="1", arrowhead=tee, constraint=false];
+Orders -> Shipment [taillabel="1", headlabel="1", arrowhead=tee, constraint=false];
+Address -> Shipment [taillabel="1", headlabel="N", constraint=false];
+Discount -> Orders [taillabel="0..1", headlabel="N", constraint=false];
+Product -> OrderItem [taillabel="1", headlabel="N", constraint=false];
+Inventory -> OrderItem [taillabel="1", headlabel="N", constraint=false];
+Product -> Inventory [taillabel="1", headlabel="N", constraint=false];
+Product -> ProductImage [taillabel="1", headlabel="N", constraint=false];
+Category -> Product [taillabel="1", headlabel="N", constraint=false];
+Category -> Category [taillabel="1", headlabel="N", constraint=false];
+{rank=same; Notification; Customer; Address; Discount;}
+Notification -> Customer [style=invis];
+Customer -> Address [style=invis];
+Address -> Discount [style=invis];
+{rank=same; Cart; Payment; Orders; Shipment;}
+Cart -> Payment [style=invis];
+Payment -> Orders [style=invis];
+Orders -> Shipment [style=invis];
+{rank=same; CartItem; OrderItem;}
+CartItem -> OrderItem [style=invis];
+{rank=same; Inventory; Product;}
+Inventory -> Product [style=invis];
+{rank=same; Category; ProductImage;}
+Category -> ProductImage [style=invis];
+Customer -> Cart [style=invis];
+Customer -> Payment [style=invis];
+Address -> Shipment [style=invis];
+Discount -> Orders [style=invis];
+Cart -> CartItem [style=invis];
+Orders -> OrderItem [style=invis];
+CartItem -> Inventory [style=invis];
+OrderItem -> Product [style=invis];
+Product -> Category [style=invis];
+Product -> ProductImage [style=invis];
+}

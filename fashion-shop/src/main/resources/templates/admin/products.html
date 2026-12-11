@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Админ - Продукти')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h1>Управление на продукти</h1>
+        <a class="btn" th:href="@{/admin/products/new}">+ Нов продукт</a>
+    </div>
+    <form th:action="@{/admin/products}" method="get" class="inline-form" style="margin-bottom:16px;max-width:420px">
+        <input type="text" name="q" th:value="${q}" placeholder="Търсене по име / марка">
+        <button class="btn secondary" type="submit">Търси</button>
+    </form>
+    <table>
+        <thead><tr><th>SKU</th><th>Име</th><th>Категория</th><th class="num">Цена</th><th class="num">Наличност</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.sku}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.category.fullName}"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(p.price, 1, 'WHITESPACE', 2, 'COMMA')} + ' лв.'"></td>
+            <td class="num" th:text="${p.totalStock}"></td>
+            <td><span class="tag in" th:if="${p.active}">Активен</span><span class="tag out" th:if="${!p.active}">Неактивен</span></td>
+            <td style="white-space:nowrap">
+                <a class="btn small secondary" th:href="@{/admin/products/{id}/edit(id=${p.id})}">Редакция</a>
+                <a class="btn small secondary" th:href="@{/admin/products/{id}/inventory(id=${p.id})}">Наличности</a>
+                <form class="inline" th:action="@{/admin/products/{id}/toggle(id=${p.id})}" method="post">
+                    <button class="btn small secondary" type="submit" th:text="${p.active} ? 'Деактивирай' : 'Активирай'"></button>
+                </form>
+                <form class="inline" th:action="@{/admin/products/{id}/delete(id=${p.id})}" method="post"
+                      onsubmit="return confirm('Изтриване на продукта?');">
+                    <button class="btn small danger" type="submit">Изтрий</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

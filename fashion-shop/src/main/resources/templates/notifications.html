@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Известия')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <h1>Известия</h1>
+    <form th:action="@{/notifications/read-all}" method="post" style="margin-bottom:14px" th:if="${unreadCount > 0}">
+        <button class="btn secondary small" type="submit">Маркирай всички като прочетени</button>
+    </form>
+    <div class="card" th:if="${#lists.isEmpty(notifications)}">Нямате известия.</div>
+    <div class="card" style="padding:0" th:if="${!#lists.isEmpty(notifications)}">
+        <div class="notif" th:each="n : ${notifications}" th:classappend="${!n.read} ? 'unread'">
+            <div th:text="${n.message}"></div>
+            <div class="muted" style="font-size:.8rem;font-weight:400" th:text="${n.createdAtFormatted}"></div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

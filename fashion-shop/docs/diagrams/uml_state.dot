@@ -1,0 +1,14 @@
+digraph U { graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.3, ranksep=0.55, pad=0.15, bgcolor=white];
+node [shape=record, style=filled, fillcolor="#fbfaf7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=9];
+
+ st [label="{«interface»\nOrderState|+ status(): OrderStatus\l+ allowedTransitions(): Set\l+ canTransitionTo(target): boolean\l+ canCancel(): boolean\l}", fillcolor="#e5ddf8"];
+ s1 [label="Pending-\nState"]; s2 [label="Confirmed-\nState"]; s3 [label="Shipped-\nState"]; s4 [label="Delivered-\nState"]; s5 [label="Cancelled-\nState"];
+ s1 -> st [arrowhead=empty, style=dashed]; s2 -> st [arrowhead=empty, style=dashed]; s3 -> st [arrowhead=empty, style=dashed];
+ s4 -> st [arrowhead=empty, style=dashed]; s5 -> st [arrowhead=empty, style=dashed];
+ reg [label="{OrderStates (регистър)|+ of(status): OrderState\l}", fillcolor="#fff1d6"];
+ ord [label="{Order «entity»|status: OrderStatus\l|+ transitionTo(target)\l+ canBeCancelled()\l}", fillcolor="#f6dcd9"];
+ reg -> s3 [style=invis];
+ reg -> st [label="връща", arrowhead=vee, style=dashed, constraint=false];
+ ord -> reg [label="делегира", arrowhead=vee];
+}
